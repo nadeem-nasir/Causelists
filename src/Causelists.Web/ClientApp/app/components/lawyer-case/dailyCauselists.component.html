@@ -1,0 +1,70 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs"></p-messages>
+    </div>
+</div>
+
+<div>
+        <!-- Basic datatable -->
+    <div class="panel panel-flat">
+        <p-dataTable #dt [value]="causeList" [editable]="true" exportFilename="causeList" [(selection)]="selectedCase" dataKey="caseId">
+            <p-header [style]="{'width': '100%'}">
+                <div class="ui-helper-clearfix">
+                    <button type="button" pButton icon="fa-file-o" iconPos="left" label="Export all data" (click)="dt.exportCSV()" style="float:left"></button>
+                    Cause lists
+                </div>
+            </p-header>
+            <p-column [style]="{'width':'4%'}" selectionMode="single"></p-column>
+            <p-column header="srNo" [style]="{'width':'4%', 'height': '50px'}">
+                <ng-template let-i="rowIndex" pTemplate="body">
+                    {{i}}
+                </ng-template>
+            </p-column>
+            <p-column field="casePreviousDate" header="Case Previous Date" [style]="{'width':'8%'}">
+                <ng-template let-col let-casePreviousDate="rowData" pTemplate="body">
+                    {{casePreviousDate[col.field]|date }}
+                </ng-template>
+            </p-column>
+            <p-column field="caseName" header="caseName" [style]="{'width':'25%'}"></p-column>
+            <p-column field="caseCourtName" header="caseCourtName" [style]="{'width':'25%'}"></p-column>
+            <p-column field="caseProceeding" [editable]="true" header="caseProceeding" [style]="{'width':'25%'}"></p-column>
+            <p-column field="caseNewNextDate" header="Next Date" [editable]="true" [style]=" {'overflow':'visible','width':'9%' }">
+                <ng-template let-col let-car="rowData" pTemplate="body">
+                    {{car[col.field]|date }}
+                </ng-template>
+                <ng-template let-col let-car="rowData" pTemplate="editor">
+                    <p-calendar [(ngModel)]="car[col.field]" required="true" appendTo="body" [style]="{'width':'100%'}" yearNavigator="true" monthNavigator="true" yearRange="2017:2030" dateFormat="mm/dd/yy"></p-calendar>
+                </ng-template>
+            </p-column>
+            <p-column header="Actions" [style]="{'width':'12%'}">
+                <ng-template pTemplate let-cl="rowData" type="body">
+                    <button pButton type="button" (click)="updateProceedingAndNextDate(cl)" label="update" [disabled]="!cl.caseNewNextDate" class="ui-button-success"></button>
+                </ng-template>
+            </p-column>
+        </p-dataTable>
+        <br />
+        <p-footer>
+            <div class="row">
+                <div class="col-lg-2">
+                    <div *ngIf="selectedCase" class="ui-dialog-buttonpane ui-helper-clearfix">
+                        <button type="button" class="btn btn-info" (click)="markCaseASClose(selectedCase)"><i class="fa fa-times" aria-hidden="true"></i>Close case</button>
+                    </div>
+                </div>               
+            </div>
+        </p-footer>
+    </div>
+    <div class="row">
+        <div class="col-md-6 text-left">
+            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+        </div>
+    </div>
+        <!-- /basic datatable -->
+</div>
+
+<!--[disabled]="!caseForm.valid"-->
+<!--<button pButton type="button" (click)="ngOnDelete(cl.clientId)" label="Delete" class="ui-button-danger"></button>-->
+<!--<p-column field="brand" header="Brand" [editable]="true">
+               <ng-template let-col let-car="rowData" pTemplate="editor">
+                   <p-dropdown [(ngModel)]="car[col.field]" [options]="brands" [autoWidth]="false" [style]="{'width':'100%'}" required="true" appendTo="body"></p-dropdown>
+               </ng-template>
+           </p-column>-->

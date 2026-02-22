@@ -1,0 +1,134 @@
+﻿@model Causelists.Models.AccountViewModels.RegisterViewModel
+@using Causelists.Common
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_LandingLayout.cshtml";
+}
+<div id="register-page" class="register-page">
+    <!-- Preloader -->
+    <div class="preloader-mask">
+        <div class="preloader"><div class="spin base_clr_brd"><div class="clip left"><div class="circle"></div></div><div class="gap"><div class="circle"></div></div><div class="clip right"><div class="circle"></div></div></div></div>
+    </div>
+    <header>
+        <nav class="navigation navigation-header">
+            <div class="container">
+                <div class="navigation-brand">
+                    <div class="brand-logo">
+                        <a href="@Url.Action("About", "Home")" class="logo"></a><a href="@Url.Action("About", "Home")" class="logo logo-alt"></a>
+                    </div>
+                </div>
+                <button class="navigation-toggle">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <div class="navigation-navbar collapsed">
+                    <ul class="navigation-bar navigation-bar-right">
+                        <li class="featured"><a class="btn btn-sm btn-outline-color" href="@Url.Action("Login", "Account")">Login</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div id="hero" class="static-header window-height hero-section light-text">
+        <div class="centered-block" style="padding: 50px 0;">
+            <div class="heading-block align-center">
+                <h1>Start  <span class="highlight"></span> Now</h1>
+                <h5>Give value to your business <span class="highlight">build customers truest!</span></h5>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1 col-xs-12">
+                        @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form form-register dark-text", id = "registration", role = "form" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <h4>Create a new account.</h4>
+                            <hr />
+                            <div class="form-group">
+                                <label for="Name" class="col-sm-4 col-xs-12 control-label">Name</label>
+                                <div class="col-sm-8 col-xs-12">
+                                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control auto_trim", placeholder = "" })
+                                    @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="Email" class="col-sm-4 col-xs-12 control-label">Email</label>
+                                <div class="col-sm-8 col-xs-12">
+                                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control auto_trim ", placeholder = "" })
+                                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="MobilePhoneNumber" class="col-sm-4 col-xs-12 control-label">Mobile Phone </label>
+                                <div class="col-sm-8 col-xs-12">
+                                    @Html.TextBoxFor(m => m.MobilePhoneNumber, new { @class = "form-control auto_trim ", placeholder = "" })
+                                    @Html.ValidationMessageFor(m => m.MobilePhoneNumber, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            @*<div class="form-group">
+                                <label for="SecurityCode" class="col-sm-4 col-xs-12 control-label">Security Code</label>
+                                <div class="col-sm-8 col-xs-12">
+                                    @Html.TextBoxFor(m => m.SecurityCode, new { @class = "form-control  auto_trim", placeholder = "" })
+                                    @Html.ValidationMessageFor(m => m.SecurityCode, "", new { @class = "text-danger" })
+                                </div>
+                            </div>*@
+                            <div class="form-group">
+                                <label for="Password" class="col-sm-4 col-xs-12 control-label">Password</label>
+                                <div class="col-sm-8 col-xs-12">
+                                    @Html.PasswordFor(m => m.Password, new { @class = "form-control  auto_trim", placeholder = "" })
+                                    @Html.ValidationMessageFor(m => m.Password, "", new {  @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ConfirmPassword" class="col-sm-4 col-xs-12 control-label">Confirm Password</label>
+                                <div class="col-sm-8 col-xs-12">
+                                    @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control auto_trim", placeholder = "" })
+                                    @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new {  @class = "text-danger" })
+                                </div>
+                            </div>                         
+                            <div class="form-group">
+                                </div>
+                                <div class="form-group">
+                                        <div class="col-sm-offset-3 col-sm-9">
+                                            <div class="checkbox">
+                                                <label>
+                                                    @Html.CheckBoxFor(m => m.NewsLetterSubscription, new { @checked = "checked" }) Submit to the monthly newsletter
+                                                    
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <div class="btn-group col-sm-offset-4" data-toggle="buttons">
+                                    <label class="btn btn-success btn-sm @((int )@Model.UserTypes <= 1 ? "active " : "")">
+                                       @Html.RadioButtonFor(m => m.UserTypes, UserTypes.Lawyers,  new { @id = "Lawyers" , @checked = "Lawyers", autocomplete = "off" }) <span>Lawyers</span>
+                                       
+                                    </label>
+                                    <label class="btn btn-success btn-sm @((int )Model.UserTypes == 2 ? "active " : "")">
+                                       
+                                        @Html.RadioButtonFor(m => m.UserTypes, UserTypes.CorporateClients,  new {  @id = "CorporateClients", autocomplete = "off" }) <span>Corporate Clients</span>
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    @Html.HiddenFor(m => m.UserChannel, new { @Value = UserChannel.WebSite, @class = "form-control ", placeholder = "" })
+                                </div>
+                                <input type="submit" class="btn-solid btn-lg btn-block" value="Get started" />
+                                <p class="agree-text align-center">
+                                    By clicking you agree to our Terms of Service, Privacy Policy & Refund Policy.<br />
+                                    
+                                </p>
+                         }
+                     </div>
+                </div>
+            </div>
+        </div>
+        <!-- <h4 class="align-center heading-bottom">These companies <span class="highlight">trust us</span></h4> -->
+    </div>
+    <div class="back-to-top"><i class="fa fa-angle-up fa-3x"></i></div>
+</div>
+@section Scripts {
+    <script type="text/javascript" src="~/Startuply/assets/js/jquery.validate.min.js"></script>
+    <script type="text/javascript" src="~/Startuply/assets/js/jquery.validate.unobtrusive.min.js"></script>
+    <script type="text/javascript" src="~/CustomJs/CommonJsFunctions.js"></script>
+}
+
+

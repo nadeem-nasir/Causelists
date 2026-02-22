@@ -1,0 +1,81 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs"></p-messages>
+    </div>
+</div>
+<div class="row">
+    <!-- Basic layout-->
+    <form novalidate (ngSubmit)="save()" [formGroup]="caseScheduleForm">
+        <div class="col-md-12">
+            <div class="col-md-6">
+                <div class="panel panel-flat">
+                    <div class="panel-heading">
+                        <h5 class="panel-title">Create schedule for client</h5>
+                    </div>
+                </div>
+            </div>
+            </div>    
+            <div formArrayName="clientDepartmentSchedule" *ngFor="let schedule of caseScheduleForm.controls.clientDepartmentSchedule.controls; let i=index" class="col-md-6">
+                <div class="panel panel-flat" [formGroupName]="i">
+                    <div class="panel-heading">
+                        <h5 class="panel-title"> schedule {{i + 1}}</h5>
+                        <div class="heading-elements">
+                            <ul class="icons-list">
+                                <li><a data-action="close" (click)="removeClientDepartmentSchedule(i)"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Department:</label>
+                            <select class="form-control" formControlName="caseDepartmentId" placeholder="select department ">
+                                <option *ngFor="let c of clientDepartment" ngValue={{c.clientDepartmentId}}>
+                                    {{c.departmentName}}
+                                </option>
+                            </select>
+                            <span class="help-block" *ngIf="(schedule.get('caseDepartmentId').touched || schedule.get('caseDepartmentId').dirty) && schedule.get('caseDepartmentId').errors">
+                                <span *ngIf="schedule.get('caseDepartmentId').errors.required" class="text-danger">
+                                    Please select  department.
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Schedule Type:</label>
+                            <select class="form-control" formControlName="caseScheduleTypeId" placeholder="select schedule type">
+                                <option *ngFor="let c of caseScheduleType" ngValue={{c.caseScheduleTypeId}}>
+                                    {{c.caseScheduleTypeName}}
+                                </option>
+                            </select>
+                            <span class="help-block" *ngIf="(schedule.get('caseScheduleTypeId').touched || schedule.get('caseScheduleTypeId').dirty) && schedule.get('caseScheduleTypeId').errors">
+                                <span *ngIf="schedule.get('caseScheduleTypeId').errors.required" class="text-danger">
+                                    Please select  scheduleType.
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!---end-->
+            </div>
+            <div style="margin-left:10px;">
+                <a (click)="addClientDepartmentSchedule()" style="cursor: default">
+                    <strong>Add schedule + </strong>
+                </a>
+            </div>   
+             <br />
+        <div class="col-md-12">
+            <div class="col-md-6">
+                <div class="col-md-6 text-left">
+                    <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+                </div>
+                <div class="col-md-6 text-right">
+                    <button type="submit" class="btn btn-primary" [disabled]="!caseScheduleForm.valid">Submit form <i class="icon-arrow-right14 position-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+

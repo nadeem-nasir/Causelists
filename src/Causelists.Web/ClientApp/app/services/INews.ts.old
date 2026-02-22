@@ -1,0 +1,10 @@
+﻿export interface INews {
+    NewsId: number;
+    NewsTitle: string;
+    NewsShort: string;
+    NewsFull: string;
+    NewsPublished: boolean;
+    NewsStartDateUtc: string;
+    NewsEndDateUtc: string;
+    NewsCreatedOnUtc: string;
+}

@@ -1,0 +1,51 @@
+<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <!-- Basic layout-->
+        <form novalidate *ngIf="clerck" (ngSubmit)="save()" [formGroup]="clerckEditForm">
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h5 class="panel-title">Edit Clerk</h5>
+                </div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label>Clerk Name:</label>
+                        <input type="text" class="form-control" formControlName="clerckName" placeholder="Enter clerck name">
+                        <span class="help-block" *ngIf="(clerckEditForm.get('clerckName').touched || clerckEditForm.get('clerckName').dirty) && clerckEditForm.get('clerckName').errors">
+                            <span *ngIf="clerckEditForm.get('clerckName').errors.required" class="text-danger">
+                                Please enter clerk name.
+                            </span>
+                        </span>
+                    </div>
+                    <div class="form-group" formGroupName="clerckPhone">
+                        <label>Phone</label>
+                        <input type="text" formControlName="phoneNumber" placeholder="Enter clerck phone" class="form-control">
+                        <span class="help-block" *ngIf="(clerckEditForm.get('clerckPhone.phoneNumber').touched || clerckEditForm.get('clerckPhone.phoneNumber').dirty) && clerckEditForm.get('clerckPhone.phoneNumber').errors">
+                            <span *ngIf="clerckEditForm.get('clerckPhone.phoneNumber').errors.required" class="text-danger">
+                                Please enter your phone.
+                            </span>
+                        </span>
+                    </div>
+                    <div class="form-group" formGroupName="clerckEmail">
+                        <label>Email</label>
+                        <input type="text" formControlName="emailValue" placeholder="Enter clerck email" class="form-control">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 text-left">
+                            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btn btn-primary" [disabled]="!clerckEditForm.valid">Update<i class="icon-arrow-right14 position-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- /basic layout -->
+    </div>
+</div>
+

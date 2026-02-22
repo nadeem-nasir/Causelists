@@ -1,0 +1,165 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-7">
+        <!-- Basic layout-->
+        <form novalidate *ngIf="caseModel" (ngSubmit)="save()" [formGroup]="caseForm">
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h5 class="panel-title">Edit case</h5>
+                </div>
+                <div class="panel-body">
+                    <div>
+                        <p-tabView>
+                            <p-tabPanel header="Clients & clerck" [selected]="true">
+                                <br />
+                                <div class="form-group">
+                                    <p-radioButton name="clientType" [value]="2"  label="Private client" (onClick)="getClientsByTypeId(2)" formControlName="clientTypeId"></p-radioButton>
+                                    <p-radioButton name="clientType" [value]="1"   label="Corporate client" (onClick)="getClientsByTypeId(1)" formControlName="clientTypeId"></p-radioButton>
+                                </div>
+                                <div class="form-group">
+                                    <label>Case Client :</label>
+
+                                    <select formControlName="caseClientId" class="form-control" placeholder="Select a client" 
+                                            (change)="getClientDepartmentByClientId($event)" [compareWith]="setSelectedClient"  >
+
+                                        <option value="">please select a client</option>
+                                        <option *ngFor="let c of clients" ngValue={{c.clientId}}>
+                                            {{c.clientName}}
+                                        </option>
+                                    </select>
+                                    <span class="help-block" *ngIf="(caseForm.get('caseClientId').touched || caseForm.get('caseClientId').dirty) && caseForm.get('caseClientId').errors">
+                                        <span *ngIf="caseForm.get('caseClientId').errors.required" class="text-danger">
+                                            Please select case client.
+                                        </span>
+                                    </span>
+                                </div>
+                                <div class="form-group" *ngIf="clientDepartments?.length > 0">
+                                    <label>Case department:</label>
+                                    <select formControlName="caseClientDepartmentId" class="form-control" placeholder="Select a client department" [compareWith]="setSelectedDepartment">
+                                        <option *ngFor="let cd of clientDepartments" ngValue={{cd.clientDepartmentId}}>
+                                            {{cd.departmentName}}
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="form-group" *ngIf="clercks">
+                                    <label>Case Clerck :</label>
+                                    <select formControlName="caseClerckId" class="form-control" placeholder="Select a clerck" [compareWith]="setSelectedClerck">
+                                        <option *ngFor="let c of clercks" ngValue={{c.clerckId}}>
+                                            {{c.clerckName}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </p-tabPanel>
+                            <p-tabPanel header="Case details">                         
+                                <div class="form-group">
+                                    <label>Case Court Name:</label>
+                                    <p-autoComplete [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}"  class="p-autocomplete" formControlName="caseSelectedCourt" [suggestions]="courts" (completeMethod)="searchCourts($event)" field="courtName"></p-autoComplete>
+                                    <span class="help-block" *ngIf="(caseForm.get('caseSelectedCourt').touched || caseForm.get('caseSelectedCourt').dirty) && caseForm.get('caseSelectedCourt').errors">
+                                        <span *ngIf="caseForm.get('caseSelectedCourt').errors.required" class="text-danger">
+                                            Please enter case court name.
+                                        </span>
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Case Name:</label>
+                                    <textarea cols="5" rows="5" class="form-control" formControlName="caseName" placeholder="Case name"> </textarea>
+                                    <span class="help-block" *ngIf="(caseForm.get('caseName').touched || caseForm.get('caseName').dirty) && caseForm.get('caseName').errors">
+                                        <span *ngIf="caseForm.get('caseName').errors.required" class="text-danger">
+                                            Please enter case name.
+                                        </span>
+                                    </span>
+                                </div>
+                                <div class="form-group">
+                                    <label>Case Descriptions:</label>
+                                    <textarea cols="5" rows="5" class="form-control" formControlName="caseDescriptions" placeholder="Enter case descriptions"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Case Proceeding:</label>
+                                    <textarea rows="5" cols="5" class="form-control" formControlName="caseProceeding" placeholder="Enter case proceeding"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Case Shelf Number:</label>
+                                    <input type="text" class="form-control" formControlName="caseShelfNumber" placeholder="Enter case shelf number">
+                                </div>
+
+                            </p-tabPanel>
+                            <p-tabPanel header="Case payments">
+                                <div class="form-group">
+                                    <label>Case Settled Amount:</label>
+                                    <input type="text" class="form-control" formControlName="caseSettledAmount" placeholder="Enter case settled amount">
+                                </div>
+                                <div class="form-group">
+                                    <label>Case paid Amount:</label>
+                                    <input type="text" class="form-control" formControlName="casePaidAmount" (blur)="calculateRemaingAmout($event)" placeholder="Enter case settled amount">
+                                </div>
+                                <div class="form-group">
+                                    <label>Case balance:</label>
+                                    <span class="form-control">{{caseRemainingAmount}}</span>
+                                </div>
+                            </p-tabPanel>
+                            <p-tabPanel header="Case events and status">
+                                <div class="form-group">
+                                    <label>Case Previous Date:</label>
+                                    <p-calendar id="casePreviousDate" class="form-control" formControlName="casePreviousDate" dateFormat="mm/dd/yy"></p-calendar>
+                                </div>
+                                <div class="form-group">
+                                    <label>Case Next Date:</label>
+                                    <p-calendar id="caseNextDate" class="form-control" formControlName="caseNextDate" dateFormat="mm/dd/yy"></p-calendar>
+                                </div>
+                                    
+                                <div class="form-group">
+                                    <label>CasecCreation Date:</label>
+                                    <p-calendar id="caseCreationDate" class="form-control" formControlName="caseCreationDate" dateFormat="mm/dd/yy"></p-calendar>
+                                </div>
+                                <div class="form-group">
+                                    <!--<label>Case Is Sensitive</label>-->
+                                    <p-radioButton name="caseIsSensitive" value="0" label="Not Sensitive" formControlName="caseIsSensitive"></p-radioButton>
+                                    <p-radioButton name="caseIsSensitive" value="1" label="Sensitive" formControlName="caseIsSensitive"></p-radioButton>
+                                </div>
+                                <div class="form-group">
+                                    <label>Case Reminder Date Time:</label>
+                                    <p-calendar id="caseReminderDateTime"  class="form-control" formControlName="caseReminderDateTime" dateFormat="mm/dd/yy"></p-calendar>
+                                </div>
+                                <div class="form-group">
+                                    <label>Case Status:</label>
+                                    <select formControlName="caseStatusId" class="form-control" placeholder="Select a status" [compareWith]="setSelectedStatus">
+                                        <option *ngFor="let c of caseStatus" ngValue={{c.caseStatusId}}>
+                                            {{c.caseStatusName}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </p-tabPanel>
+                            <p-tabPanel header="Opposit counsel">
+                                <div class="form-group">
+                                    <label>Case Opposit Counsel Phone:</label>
+                                    <input type="text" class="form-control" formControlName="caseOppositCounselPhone" placeholder="Enter case opposit counsel phone">
+                                </div>
+                                <div class="form-group">
+                                    <label>Case Opposit Counsel Name:</label>
+                                    <input type="text" class="form-control" formControlName="caseOppositCounselName" placeholder="Enter case opposit counsel name">
+                                </div>
+                            </p-tabPanel>
+                        </p-tabView>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-md-6 text-left">
+                            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btn btn-primary" [disabled]="!caseForm.valid">Update <i class="icon-arrow-right14 position-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- /basic layout -->
+    </div>
+</div>
+
+

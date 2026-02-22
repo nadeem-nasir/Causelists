@@ -1,0 +1,51 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs"></p-messages>
+    </div>
+</div>
+<div>
+    <!-- Basic datatable -->
+    <div class="panel panel-flat">      
+        <p-dataTable #dt [value]="caseList" [editable]="true" exportFilename="causeList" [globalFilter]="gb"  dataKey="caseHearingId" 
+                     [lazy]="true" [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30,50]" [totalRecords]="caseList[0]?.totalCount" (onLazyLoad)="loadCaseListLazy($event)">
+            <p-header [style]="{'width': '100%'}">
+                <div class="ui-helper-clearfix">
+                    <button type="button" pButton icon="fa-file-o" iconPos="left" label="Export all data" (click)="dt.exportCSV()" style="float:left"></button>
+                    case history
+                </div>
+            </p-header>
+            <!--<p-column [style]="{'width':'4%'}" selectionMode="single"></p-column>-->
+            <p-column field="srNo" header="srNo" [style]="{'width':'4%', 'height': '50px'}">
+                <ng-template let-i="rowIndex" pTemplate="body">
+                    {{i+1}}
+                </ng-template>
+            </p-column>
+            <p-column field="caseHearingDateFormated" header="caseHearingDate" [editable]="true"  [style]="{'width':'8%'}">
+                <ng-template let-col let-car="rowData" pTemplate="body">
+                    {{car[col.field]|date }}
+                </ng-template>
+                <ng-template let-col let-car="rowData" pTemplate="editor">
+                    <p-calendar [(ngModel)]="car[col.field]" required="true" appendTo="body" [style]="{'width':'100%'}" yearNavigator="true" monthNavigator="true" yearRange="2017:2030" dateFormat="mm/dd/yy"></p-calendar>
+                </ng-template>
+            </p-column>
+            <p-column field="caseCourtName" header="caseCourtName" [editable]="true"  [style]="{'width':'25%'}"></p-column>          
+            <p-column field="caseProceeding" [editable]="true" header="caseProceeding" [style]="{'width':'25%'}"></p-column>      
+            <p-column header="Actions" [style]="{'width':'12%'}">
+                <ng-template pTemplate let-cl="rowData" type="body">  
+                    <a  (click)="update(cl)" class="btn btn-success" role="button">Update</a>&nbsp;&nbsp;
+                    <a (click)="ngOnDelete(cl.caseHearingId)" label="Delete" class="btn btn-danger">Delete</a>
+                </ng-template>
+            </p-column>
+        </p-dataTable>    
+        <br />
+        <div class="row">
+            <div class="col-md-6 text-left">
+                <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+            </div>
+           
+        </div>
+        <br />
+    </div>
+    <!-- /basic datatable -->
+</div>
+

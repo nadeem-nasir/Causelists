@@ -1,0 +1,8 @@
+###############################################################################
+# Set default behavior to automatically normalize line endings.
+###############################################################################
+* text=auto
+
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+*.config text eol=crlf

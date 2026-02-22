@@ -1,0 +1,93 @@
+{
+  "name": "Causelists_Client_Web_web",
+  "version": "0.0.0",
+  "scripts": {
+    "build": "tsc ",
+    "test": "karma start ClientApp/test/karma.conf.js",
+    "postpublish": "dotnet publish-iis --publish-folder %publish:OutputPath% --framework %publish:FullTargetFramework%"
+  },
+  "dependencies": {
+    "@angular/animations": "^5.1.2",
+    "@angular/common": "^5.1.2",
+    "@angular/compiler": "^5.1.2",
+    "@angular/compiler-cli": "^5.1.2",
+    "@angular/core": "^5.1.2",
+    "@angular/forms": "^5.1.2",
+    "@angular/http": "^5.1.2",
+    "@angular/platform-browser": "^5.1.2",
+    "@angular/platform-browser-dynamic": "^5.1.2",
+    "@angular/platform-server": "^5.1.2",
+    "@angular/router": "^5.1.2",
+    "@types/node": "8.5.2",
+    "angular-router-loader": "^0.8.1",
+    "angular2-template-loader": "0.6.2",
+    "aspnet-prerendering": "^3.0.1",
+    "aspnet-webpack": "^2.0.1",
+    "awesome-typescript-loader": "3.4.1",
+    "bootstrap": "3.3.7",
+    "css": "2.2.1",
+    "css-loader": "0.28.7",
+    "es6-shim": "0.35.3",
+    "event-source-polyfill": "0.0.12",
+    "expose-loader": "0.7.4",
+    "extract-text-webpack-plugin": "^3.0.2",
+    "fast-json-patch": "2.0.6",
+    "file-loader": "1.1.6",
+    "font-awesome": "4.7.0",
+    "html-loader": "0.5.1",
+    "isomorphic-fetch": "2.2.1",
+    "jquery": "3.2.1",
+    "json-loader": "0.5.7",
+    "moment": "2.20.1",
+    "ngx-uploader": "^4.2.1",
+    "npm-install-missing": "^0.1.4",
+    "preboot": "6.0.0-beta.1",
+    "primeng": "5.0.2",
+    "raw-loader": "0.5.1",
+    "reflect-metadata": "0.1.10",
+    "rxjs": "5.5.6",
+    "style-loader": "0.19.1",
+    "to-string-loader": "1.1.5",
+    "typescript": "^2.4.2",
+    "url-loader": "0.6.2",
+    "webpack": "^3.10.0",
+    "webpack-merge": "4.1.1",
+    "zone.js": "0.8.19",
+    "b64-to-blob": "^1.2.19"
+  },
+  "devDependencies": {
+    "@ngtools/webpack": "^1.9.3",
+    "@types/chai": "4.0.10",
+    "@types/jasmine": "2.8.3",
+    "chai": "4.1.2",
+    "clean-webpack-plugin": "^0.1.16",
+    "gulp": "^3.9.1",
+    "jasmine-core": "2.8.0",
+    "karma": "2.0.0",
+    "karma-chai": "0.1.0",
+    "karma-chrome-launcher": "2.2.0",
+    "karma-cli": "1.0.1",
+    "karma-jasmine": "1.1.1",
+    "karma-webpack": "2.0.9",
+    "webpack": "^3.10.0",
+    "webpack-cleanup-plugin": "^0.5.1",
+    "webpack-dev-server": "^2.10.1",
+    "webpack-hot-middleware": "^2.19.1",
+    "b64-to-blob": "^1.2.19"
+  },
+  "-vs-binding": {
+    "ProjectOpened": [
+      "watch-webpack-dev --watch-poll"
+    ]
+  },
+  "tools": {
+    "Microsoft.AspNetCore.Server.IISIntegration.Tools": "2.0.1"
+  },
+  "publishOptions": {
+    "include": [
+      "Views",
+      "web.config",
+      "appsettings.Production.json"
+    ]
+  }
+}

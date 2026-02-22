@@ -1,0 +1,78 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs"></p-messages>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+         <!-- Basic layout-->
+        <form  novalidate (ngSubmit)="save()" [formGroup]="clerckForm">
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h5 class="panel-title">New Clerk</h5>             
+                </div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label>Clerk Name:</label>
+                        <input type="text" class="form-control" formControlName="clerckName" placeholder="Enter clerck name">
+                        <span class="help-block" *ngIf="(clerckForm.get('clerckName').touched || clerckForm.get('clerckName').dirty) && clerckForm.get('clerckName').errors">
+                            <span *ngIf="clerckForm.get('clerckName').errors.required" class="text-danger">
+                                Please enter clerk name.
+                            </span>
+                        </span>
+                    </div>
+                    <div class="form-group" formGroupName="clerckPhone">
+                        <label>Phone</label>
+                        <input type="text" formControlName="phoneNumber" placeholder="Enter clerck phone" class="form-control">
+                        <span class="help-block" *ngIf="(clerckForm.get('clerckPhone.phoneNumber').touched || clerckForm.get('clerckPhone.phoneNumber').dirty) && clerckForm.get('clerckPhone.phoneNumber').errors">
+                            <span *ngIf="clerckForm.get('clerckPhone.phoneNumber').errors.required" class="text-danger">
+                                Please enter your phone.
+                            </span>
+                        </span>
+                    </div>    
+                    <div class="form-group" formGroupName="clerckEmail">
+                        <label>Email</label>
+                        <input type="text" formControlName="emailValue" placeholder="Enter clerck email" class="form-control">                      
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" formControlName="password" placeholder="Enter clerck password" class="form-control">
+                        <span class="help-block" *ngIf="(clerckForm.get('password').touched || clerckForm.get('password').dirty) && clerckForm.get('password').errors">
+                            <span *ngIf="clerckForm.get('password').errors.required" class="text-danger">
+                                Please enter your phone.
+                            </span>
+                            <span *ngIf="clerckForm.get('password').errors.minlength" class="text-danger">
+                                Password should contain 6 characters.
+                            </span>
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" formControlName="confirmPassword" placeholder="Enter clerck confirmPassword" class="form-control">
+                        <span class="help-block" *ngIf="(clerckForm.get('confirmPassword').touched || clerckForm.get('confirmPassword').dirty) && clerckForm.get('confirmPassword').errors">
+                            <span *ngIf="clerckForm.get('confirmPassword').errors.required" class="text-danger">
+                                Please enter your confirm password.
+                            </span><br />
+                            <span *ngIf="clerckForm.get('confirmPassword').errors.minlength" class="text-danger">
+                                Confirm  password should contain 6 characters.
+                            </span><br />
+                            <span *ngIf="clerckForm.get('confirmPassword').errors.NotEqual" class="text-danger">
+                                Password and  Confirm  password are not equal.
+                            </span>
+                        </span>
+                    </div>                              
+                    <div class="row">
+                        <div class="col-md-6 text-left">
+                            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btn btn-primary" [disabled]="!clerckForm.valid">Submit form <i class="icon-arrow-right14 position-right"></i></button>
+                        </div>
+                    </div>   
+                </div>
+            </div>
+        </form>
+        <!-- /basic layout -->
+    </div>
+</div> 
+

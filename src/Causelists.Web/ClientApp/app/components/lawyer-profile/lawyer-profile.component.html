@@ -1,0 +1,125 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-9">
+        <div class="tab-pane" id="settings">
+            <!-- Profile info -->
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Profile information</h6>
+                </div>
+                <div class="panel-body">
+                    <form novalidate *ngIf="lawyerProfilForm" (ngSubmit)="save()" [formGroup]="lawyerProfilForm" action="#">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Full name</label>
+                                    <input *ngIf="profileInfo" type="text" formControlName="lawyerName" [(ngModel)]="profileInfo.lawyerName" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Your City</label>
+                                    <p-multiSelect *ngIf="profileInfo" [options]="profileInfo.availableCity" formControlName="selectedLawyerCity" [(ngModel)]="profileInfo.selectedLawyerCity" autoWidth="false" [style]="{'width':'100%', 'Height':'20px'}"></p-multiSelect>                       
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Email</label>
+                                    <input type="text" *ngIf="profileInfo" formControlName="lawyerEmail" [(ngModel)]="profileInfo.lawyerEmail" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Phone</label>
+                                    <input type="text" *ngIf="profileInfo" formControlName="lawyerPhone" [(ngModel)]="profileInfo.lawyerPhone" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Facebook url</label>
+                                    <input type="text" *ngIf="profileInfo" formControlName="lawyerFBUrl" [(ngModel)]="profileInfo.lawyerFBUrl" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Twitter url</label>
+                                    <input type="text" *ngIf="profileInfo" formControlName="lawyerTwitter" [(ngModel)]="profileInfo.lawyerTwitter" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Services</label>
+                                    <textarea *ngIf="profileInfo" formControlName="lawyerServices" [(ngModel)]="profileInfo.lawyerServices" rows="5" cols="5" class="form-control"></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Experience</label>
+                                    <textarea *ngIf="profileInfo" formControlName="lawyerExperience" [(ngModel)]="profileInfo.lawyerExperience" rows="5" cols="5" class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Qualifications</label>
+                                    <textarea *ngIf="profileInfo" formControlName="lawyerQualifications" [(ngModel)]="profileInfo.lawyerQualifications" rows="5" cols="5" class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Address Complete Detail</label>
+                                    <textarea *ngIf="profileInfo " formControlName="addressCompleteDetail" [(ngModel)]="profileInfo.lawyerAddress.addressCompleteDetail" rows="5" cols="5" class="form-control"></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Address Special Info</label>
+                                    <textarea *ngIf="profileInfo " formControlName="addressSpecialInfo" [(ngModel)]="profileInfo.lawyerAddress.addressSpecialInfo" rows="5" cols="5" class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button type="submit" class="btn btn-primary">Save <i class="icon-arrow-right14 position-right"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- /profile info -->
+            <!-- Account settings -->
+        </div>
+        <!-- /account settings -->
+    </div>
+    <div class="col-lg-3">
+        <!-- User thumbnail -->
+        <div class="thumbnail">
+            <div class="thumb thumb-rounded thumb-slide">
+                <img *ngIf="profileInfo && profileInfo.lawyerProfilePictureUrl" [src]="domSanitizer.bypassSecurityTrustUrl(profileInfo.lawyerProfilePictureUrl)" />
+                <div class="caption">
+                    <span>
+                        <a href="#" class="btn bg-success-400 btn-icon btn-xs" data-popup="lightbox"><i class="icon-plus2"></i></a>
+                        <a href="#" class="btn bg-success-400 btn-icon btn-xs"><i class="icon-link"></i></a>
+                    </span>
+                </div>
+            </div>
+            <div class="caption text-center">
+                <h6 class="text-semibold no-margin" *ngIf="profileInfo">{{profileInfo.lawyerName}} <small class="display-block">Lawyer</small></h6>
+                <ul class="icons-list mt-15">
+                    <li><a href="#" data-popup="tooltip" title="Google Drive"><i class="icon-google-drive"></i></a></li>
+                    <li><a href="#" data-popup="tooltip" title="Twitter"><i class="icon-twitter"></i></a></li>
+                    <li><a href="#" data-popup="tooltip" title="Github"><i class="icon-github"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <!-- /user thumbnail -->
+        <!-- upload profile picture -->
+        <div>
+            <label class="display-block">Upload profile image</label>
+             <p-fileUpload #fubauto mode="basic" name="profilePictureFile" url="/api/lawyers/UploadProfilePictureAsync" accept="image/*" maxFileSize="1000000"
+                          (onUpload)="onBasicUploadAuto($event)" (onBeforeSend)="onBeforeSend($event)" auto="true" chooseLabel="Browse" ></p-fileUpload>
+            <span class="help-block">Accepted formats: gif, png, jpg. Max file size 1Mb</span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div>
+    <!-- Basic datatable -->
+    <div class="panel panel-flat">
+        <p-dataTable #dt [value]="clientsList" [editable]="true" dataKey="caseId">
+            <p-header [style]="{'width': '100%'}">
+                <div class="ui-helper-clearfix">
+                    Clients with pending amount
+                </div>
+            </p-header>
+            <p-column [style]="{'width':'4%'}" selectionMode="single"></p-column>
+            <p-column header="srNo" [style]="{'width':'4%', 'height': '50px'}">
+                <ng-template let-i="rowIndex" pTemplate="body">
+                    {{i+ 1}}
+                </ng-template>
+            </p-column>
+            <p-column field="casePreviousDate" header="Case Previous Date" [style]="{'width':'8%'}">
+                <ng-template let-col let-casePreviousDate="rowData" pTemplate="body">
+                    {{casePreviousDate[col.field]|date }}
+                </ng-template>
+            </p-column>
+            <p-column field="caseName" header="caseName" [style]="{'width':'18%'}"></p-column>
+            <p-column field="caseProceeding"  header="caseProceeding" [style]="{'width':'18%'}"></p-column>
+            <p-column field="caseNextDate" header="Next Date" [style]=" {'overflow':'visible','width':'9%' }">
+                <ng-template let-col let-caseNextDate="rowData" pTemplate="body">
+                    {{caseNextDate[col.field]|date }}
+                </ng-template>
+            </p-column>
+            <p-column field="clientName" header="clientName" [style]="{'width':'18%'}"></p-column>
+            <p-column field="caseRemainingAmount" header="RemainingAmount" [style]=" {'overflow':'visible','width':'10%' }"></p-column>
+            <p-column field="caseNextAmount" header="Next Amount" [editable]="true" [style]=" {'overflow':'visible','width':'10%' }"></p-column>
+            <p-column header="Actions" [style]="{'width':'9%'}">
+                <ng-template pTemplate let-cl="rowData" type="body">
+                    <button pButton type="button" (click)="updatecaseRemainingAmount(cl)" label="update" [disabled]="!cl.caseNextAmount" class="ui-button-success"></button>
+                </ng-template>
+            </p-column>
+        </p-dataTable>
+    </div>
+    <div class="row">
+        <div class="col-md-6 text-left">
+            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+        </div>
+    </div>
+    <!-- /basic datatable -->
+</div>

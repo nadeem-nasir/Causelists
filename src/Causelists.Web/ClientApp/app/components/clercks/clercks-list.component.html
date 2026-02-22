@@ -1,0 +1,47 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div>
+    <!-- Basic datatable -->
+    <div class="panel panel-flat">
+        <div class="panel-heading">
+            <h5 class="panel-title"> Clerks List</h5>    
+        </div>
+        <p-dataTable #dt [value]="clerck" [responsive]="true"  [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30, 50, 100]" 
+                     selectionMode="single" [(selection)]="selectedClerck" dataKey="clerckId">
+            <p-header [style]="{'width': '100%'}">
+                <div class="ui-helper-clearfix">
+                    Clerks
+                </div>
+            </p-header>
+            <p-column  selectionMode="single" [style]="{'width': '4%'}"></p-column>
+            <p-column field="clerckName" header="Name" [sortable]="true" ></p-column>
+            <p-column field="clerckEmail.emailValue" header="Email" [sortable]="true"></p-column>
+            <p-column field="clerckPhone.phoneNumber" header="Phone"[sortable]="true"></p-column>   
+            <p-column header="Action">
+                <ng-template pTemplate let-cl="rowData" type="body">
+                    <a [routerLink]="['/clerck-edit']" [queryParams]="{Id: cl.clerckId}" class="btn btn-success">Update</a>&nbsp;&nbsp;                    
+                    <!--<a (click)="ngOnDelete(cl.clerckId)" label="Delete" class="btn btn-danger" >Delete</a>-->
+                </ng-template>
+            </p-column>
+        </p-dataTable> 
+        <br />
+        <p-footer>
+             <div *ngIf="selectedClerck" class="ui-dialog-buttonpane ui-helper-clearfix">
+                 <a [routerLink]="['/clerck-edit-password']" [queryParams]="{Id: selectedClerck?.clerckId}"   class="btn btn-primary">Change password</a>     
+             </div>
+           </p-footer>
+    <div *ngIf='errorMessage' class='alert alert-danger'>
+        Error: {{ errorMessage }}
+    </div>
+</div>
+    <div class="row">
+        <div class="col-md-6 text-left">
+            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+        </div>
+    </div>
+    <!-- /basic datatable -->
+</div>
+

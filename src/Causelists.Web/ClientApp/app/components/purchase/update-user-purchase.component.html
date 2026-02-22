@@ -1,0 +1,54 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs"></p-messages>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <!-- Basic layout-->
+        <form novalidate (ngSubmit)="save()" [formGroup]="updatePurchaseForm">
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h5 class="panel-title">update purchase</h5>
+                </div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label>SecurityCode:</label>
+                        <input type="text" class="form-control" formControlName="securityCode" placeholder="Enter clerck name">
+                        <span class="help-block" *ngIf="(updatePurchaseForm.get('securityCode').touched || updatePurchaseForm.get('securityCode').dirty) && updatePurchaseForm.get('securityCode').errors">
+                            <span *ngIf="updatePurchaseForm.get('securityCode').errors.required" class="text-danger">
+                                Please enter security code.
+                            </span>
+                            <span *ngIf="updatePurchaseForm.get('securityCode').errors.minlength" class="text-danger">
+                                wrong code.
+                            </span>
+                            <span *ngIf="updatePurchaseForm.get('securityCode').errors.maxlength" class="text-danger">
+                                wrong code.
+                            </span>
+                        </span>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 text-left">
+                            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btn btn-primary" [disabled]="!updatePurchaseForm.valid">Submit form <i class="icon-arrow-right14 position-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- /basic layout -->
+    </div>
+    <div class="col-md-6">
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h5 class="panel-title">update purchase</h5>
+            </div>
+            <div class="panel-body">
+                info about, how to get the code will be publish here 
+                if you don't have code
+            </div>
+        </div>
+    </div>
+</div>

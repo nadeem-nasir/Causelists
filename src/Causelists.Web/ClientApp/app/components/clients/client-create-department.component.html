@@ -1,0 +1,58 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs"></p-messages>
+    </div>
+</div>
+<div class="row">
+    <!-- Basic layout-->
+    <form novalidate (ngSubmit)="save()" [formGroup]="clientForm">
+        <div class="col-md-6">
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h5 class="panel-title">Create Client</h5>
+                </div>
+                <div class="panel-body">
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Department Name:</label>
+                            <input type="text" class="form-control" formControlName="departmentName" placeholder="enter department name">
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Contact Person:</label>
+                            <input type="text" class="form-control" formControlName="departmentContactPerson" placeholder="enter contact Person">
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Department Email:</label>
+                            <input type="text" class="form-control" formControlName="departmentEmail" placeholder="enter department email">
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Department phone:</label>
+                            <input type="text" class="form-control" formControlName="departmentPhone" placeholder="enter department phone">
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Department description:</label>
+                            <textarea rows="5" cols="5" class="form-control" formControlName="departmentDescription" placeholder="enter department description"></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 text-left">
+                            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btn btn-primary" [disabled]="!clientForm.valid">Submit form <i class="icon-arrow-right14 position-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <!-- /basic layout -->
+</div>

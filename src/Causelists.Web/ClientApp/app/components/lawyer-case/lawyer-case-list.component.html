@@ -1,0 +1,96 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div>
+<!-- Basic datatable -->
+<div class="panel panel-flat">
+    <div class="ui-widget-header " style="padding:4px 10px;border-bottom: 0 none">   
+        <div class="row">
+               <div class="col-lg-4"> 
+                   <div class="ui-helper-clearfix">
+                       <button type="button" pButton icon="fa-file-o" iconPos="left" label="Export all data" (click)="dt.exportCSV()" style="float:left"></button>
+                   </div>
+                <div>
+                    <!--<i class="fa fa-search" style="margin:8px 8px 0 0"></i>-->
+                    <!--<input #gb type="text" pInputText size="50" placeholder="Global Filter" class="form-control">-->
+                </div>
+                <div>
+                    <!--<input #gb type="text" pInputText size="50" placeholder="Global Filter" class="form-control">-->
+                </div>
+            </div>
+            <div class="col-lg-4">               
+            </div>
+        </div>
+    </div>
+    <p-dataTable #dt [value]="caseList" [editable]="true" exportFilename="causeList" [globalFilter]="gb" [(selection)]="selectedCase" dataKey="caseId"
+                 [lazy]="true" [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30,50]" [totalRecords]="caseList[0]?.totalCount" (onLazyLoad)="loadCaseListLazy($event)">
+        <p-header [style]="{'width': '100%'}">
+            Lawyer all cases
+        </p-header>
+        <p-column [style]="{'width':'4%'}" selectionMode="single"></p-column>
+        <p-column field="srNo" header="srNo" [style]="{'width':'4%', 'height': '50px'}">
+            <ng-template let-i="rowIndex" pTemplate="body">
+                {{i+1}}
+            </ng-template>
+        </p-column>
+        <p-column field="casePreviousDate" header="casePreviousDate" [style]="{'width':'8%'}">
+            <ng-template let-col let-car="rowData" pTemplate="body">
+                {{car[col.field]|date }}
+            </ng-template>
+        </p-column>
+        <p-column field="caseName" header="caseName" [style]="{'width':'25%'}"></p-column>
+        <p-column field="caseCourtName" header="caseCourtName" [style]="{'width':'20%'}"></p-column>
+        <p-column field="courtCityName" header="courtCityName" [style]="{'width':'10%'}"></p-column>
+        <p-column field="caseProceeding" [editable]="true" header="caseProceeding" [style]="{'width':'20%'}"></p-column>
+        <p-column field="caseNextDate" header="Next Date" [style]=" {'overflow':'visible','width':'9%' }">
+            <ng-template let-col let-car="rowData" pTemplate="body">
+                {{car[col.field]|date }}
+            </ng-template>
+        </p-column>
+        <p-column header="Actions" [style]="{'width':'15%'}">
+            <ng-template pTemplate let-cl="rowData" type="body">
+                <a (click)="ngOnDelete(cl.caseId)" label="Delete" class="btn btn-danger btn-xs">Delete</a>&nbsp;&nbsp;
+                <a class="btn btn-success btn-xs" role="button" [routerLink]="['/case-edit']" [queryParams]="{Id: cl.caseId}">Update</a>
+            </ng-template>
+        </p-column>
+    </p-dataTable>
+    <br />
+    <p-footer>
+        <div class="row">
+            <div class="col-lg-2">
+                <div *ngIf="selectedCase" class="ui-dialog-buttonpane ui-helper-clearfix">
+                    <a [routerLink]="['/case-history']" [queryParams]="{Id: selectedCase?.caseId}" class="btn btn-primary">Case History</a>
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <div *ngIf="selectedCase" class="ui-dialog-buttonpane ui-helper-clearfix">
+                    <a [routerLink]="['/case-notes-create']" [queryParams]="{Id: selectedCase?.caseId}" class="btn btn-primary">Create Notes</a>
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <div *ngIf="selectedCase" class="ui-dialog-buttonpane ui-helper-clearfix">
+                    <a [routerLink]="['/case-notes-list']" [queryParams]="{Id: selectedCase?.caseId}" class="btn btn-primary">View Notes</a>
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <div *ngIf="selectedCase" class="ui-dialog-buttonpane ui-helper-clearfix">
+                    <a (click)="NotifyCaseStatus(selectedCase?.caseId)" class="btn btn-primary">Send case status</a>
+                </div>
+            </div>
+        </div>
+    </p-footer>
+</div>
+    <div class="row">
+        <div class="col-md-6 text-left">
+            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+        </div>
+    </div>
+<!-- /basic datatable -->
+</div>
+
+  <!--<ng-template let-col let-car="rowData" pTemplate="editor">-->
+<!--<p-calendar [(ngModel)]="car[col.field]" appendTo="body" [style]="{'width':'100%'}" yearNavigator="true" monthNavigator="true" yearRange="2017:2030" 
+    dateFormat="mm/dd/yy"></p-calendar>-->
+<!--</ng-template>-->

@@ -1,0 +1,38 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div>
+    <!-- Basic datatable -->
+    <div class="panel panel-flat">
+        <div class="panel-heading">
+            <h5 class="panel-title"> Courts</h5>
+        </div>
+        <p-dataTable [value]="courts" [lazy]="true" [responsive]="true" [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30, 50, 100]" [totalRecords]="courts[0]?.totalCount" (onLazyLoad)="loadCourtListLazy($event)">
+            <p-header [style]="{'width': '100%'}">
+                <div class="ui-helper-clearfix">
+                    Courts List
+                </div>
+            </p-header>
+            <p-column field="courtName" header="Name" sortable="true"></p-column>
+            <p-column field="courtCity.cityName" header="City" sortable="true"></p-column>
+            <p-column header="Action">               
+                <ng-template pTemplate let-cts="rowData" type="body">
+                    <a [routerLink]="['/court-edit']" [queryParams]="{Id: cts.courtId}" class="btn btn-success" role="button">Update</a>&nbsp;&nbsp;                   
+                    <a  (click)="ngOnDelete(cts.courtId)" label="Delete" class="btn btn-danger">Delete</a>
+                </ng-template>
+            </p-column>
+        </p-dataTable>
+        <div *ngIf='errorMessage' class='alert alert-danger'>
+            Error: {{ errorMessage }}
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 text-left">
+            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+        </div>
+    </div>
+    <!-- /basic datatable -->
+</div>
+

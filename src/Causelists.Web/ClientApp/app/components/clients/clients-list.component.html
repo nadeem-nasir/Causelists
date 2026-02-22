@@ -1,0 +1,70 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div>
+    <!-- Basic datatable -->
+    <div class="panel panel-flat">
+        <div class="panel-heading">
+            <h5 class="panel-title"> Clients List</h5>       
+        </div>
+        <p-dataTable [value]="client" [responsive]="true" [lazy]="true"   [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30, 50, 100]" [totalRecords]="client[0]?.totalCount"
+                     [(selection)]="selectedClient" dataKey="clientId" (onLazyLoad)="loadClientsListLazy($event)">
+            <p-header [style]="{'width': '100%'}">
+                <div class="ui-helper-clearfix">
+                    Clients
+                </div>
+            </p-header>
+            <p-column [style]="{'width':'4%'}" selectionMode="single"></p-column>
+            <p-column field="clientName" header="Name" sortable="true"></p-column>
+            <p-column field="clientDescriptions" header="Descriptions" sortable="true"></p-column>
+            <p-column field="clientAddress.addressCompleteDetail" header="Address" sortable="true"></p-column>
+            <p-column field="clientEmail.emailValue" header="Email" sortable="true"></p-column>
+            <p-column field="clientPhone.phoneNumber" header="Phone" sortable="true"></p-column>
+            <p-column field="clientPhone2.phoneNumber" header="Phone2" sortable="true"></p-column>
+            <p-column header="Action">
+                <ng-template pTemplate let-cl="rowData" type="body">
+                    <a [routerLink]="['/client-edit']" [queryParams]="{Id: cl.clientId}" class="btn btn-success" role="button">Update</a>&nbsp;&nbsp;                   
+                    <a  (click)="ngOnDelete(cl.clientId)" label="Delete" class="btn btn-danger">Delete</a>
+                </ng-template>
+            </p-column>
+        </p-dataTable>
+        <br />
+        <p-footer>
+            <div class="row">
+                <div class="col-lg-2">
+                    <div *ngIf="selectedClient && selectedClient?.clientTypeId  ==1" class="ui-dialog-buttonpane ui-helper-clearfix">
+                        <a [routerLink]="['/client-create-department']" [queryParams]="{Id: selectedClient?.clientId}" class="btn btn-primary">Create new department</a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div *ngIf="selectedClient && selectedClient?.clientTypeId  ==1" class="ui-dialog-buttonpane ui-helper-clearfix">
+                        <a [routerLink]="['/case-schedule-create']" [queryParams]="{Id: selectedClient?.clientId}" class="btn btn-primary">Create Schedule</a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div *ngIf="selectedClient && selectedClient?.clientTypeId  ==1" class="ui-dialog-buttonpane ui-helper-clearfix">
+                        <a [routerLink]="['/case-schedule-list']" [queryParams]="{Id: selectedClient?.clientId}" class="btn btn-primary">View Schedule</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div *ngIf="selectedClient" class="ui-dialog-buttonpane ui-helper-clearfix">
+                        <a (click)="NotifyCaseStatus(selectedClient?.clientId)" class="btn btn-primary">Send case status</a>
+                    </div>
+                </div>
+            </div>
+        </p-footer>
+        <div *ngIf='errorMessage' class='alert alert-danger'>
+            Error: {{ errorMessage }}
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 text-left">
+            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+        </div>
+    </div>
+    <!-- /basic datatable -->
+</div>
+

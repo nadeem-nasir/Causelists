@@ -1,0 +1,45 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <!-- Basic layout-->
+        <form novalidate (ngSubmit)="save()" [formGroup]="todoListForm">
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h5 class="panel-title">Add New todoList</h5>
+                </div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label>ToDoList Name:</label>
+                        <input type="text" class="form-control" formControlName="toDoListName" placeholder="toDoListName">
+                        <span class="help-block" *ngIf="(todoListForm.get('toDoListName').touched || todoListForm.get('toDoListName').dirty) && todoListForm.get('toDoListName').errors">
+                            <span *ngIf="todoListForm.get('toDoListName').errors.required" class="text-danger">
+                                Please enter toDo list  name.
+                            </span>
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label>ToDoList Descriptions:</label>
+                        <textarea rows="5" cols="5" class="form-control" formControlName="toDoListDescriptions" placeholder="toDoListDescriptions"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Case Reminder Date Time:</label>
+                        <p-calendar id="caseReminderDateTime" class="form-control" formControlName="toDoListReminderDateTime" dateFormat="mm/dd/yy"></p-calendar>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 text-left">
+                            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btn btn-primary" [disabled]="!todoListForm.valid">Submit form <i class="icon-arrow-right14 position-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- /basic layout -->
+    </div>
+</div> 

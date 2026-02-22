@@ -1,0 +1,408 @@
+﻿<!-- Main charts -->
+<!-- Dashboard content -->
+<div class="row">
+    <div class="col-lg-8">
+        <!-- My Cases -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h6 class="panel-title">My Cases</h6>
+                <div class="heading-elements">
+                    <span class="heading-text"><i class="icon-history text-warning position-left"></i> {{newDate|date:'dd-MM-yyyy'}}</span>
+                    <span class="label bg-success heading-text">Online</span>
+                </div>
+            </div>
+            <!-- Numbers -->
+            <div class="container-fluid">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="content-group" *ngIf="this.count ">
+                            <h6 class="text-semibold no-margin"><i class="icon-clipboard3 position-left text-slate"></i> {{this.count[0]?.weekly}}</h6>
+                            <span class="text-muted text-size-small">this week</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="content-group" *ngIf="this.count">
+                            <h6 class="text-semibold no-margin"><i class="icon-calendar3 position-left text-slate"></i> {{this.count[0]?.monthly}}</h6>
+                            <span class="text-muted text-size-small">this month</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="content-group" *ngIf="this.count">
+                            <h6 class="text-semibold no-margin"><i class="icon-comments position-left text-slate"></i> {{this.count[0]?.total}}</h6>
+                            <span class="text-muted text-size-small">all cases</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /numbers -->
+            <!-- Area chart -->
+            <div id="messages-stats"></div>
+            <!-- /area chart -->
+            <!-- Tabs -->
+            <ul class="nav nav-lg nav-tabs nav-justified no-margin no-border-radius bg-indigo-400 border-top border-top-indigo-300">
+                <li class="active">
+                    <a href="#cases-today" class="text-size-small text-uppercase" data-toggle="tab">
+                        Today
+                    </a>
+                </li>
+                <li>
+                    <a href="#cases-tomorrow" class="text-size-small text-uppercase" data-toggle="tab">
+                        Tomorrow
+                    </a>
+                </li>
+                <li>
+                    <a href="#cases-day-after-tomorrow" class="text-size-small text-uppercase" data-toggle="tab">
+                        Day after tomorrow
+                    </a>
+                </li>
+                <li>
+                    <a href="#cases-3day-after-tomorrow" class="text-size-small text-uppercase" data-toggle="tab">
+                        3 days after today
+                    </a>
+                </li>
+                <li>
+                    <a href="#cases-specific-date" class="text-size-small text-uppercase" data-toggle="tab">
+                        Search
+                    </a>
+                </li>
+            </ul>
+            <!-- /tabs -->
+            <!-- Tabs content -->
+            <div class="tab-content">
+                <div class="tab-pane active fade in has-padding" id="cases-today">
+                    <ul class="media-list" *ngIf="cases_today">
+                        <li class="media">
+                            <div class="media-body" *ngIf="cases_today">
+                                <div>
+                                    <p-dataTable [value]="cases_today" [responsive]="true" [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,20]">
+                                        <p-column header="Sr." [style]="{'width':'4%'}">
+                                            <ng-template let-i="rowIndex" pTemplate="body">
+                                                {{i+1}}
+                                            </ng-template>
+                                        </p-column>
+                                        <p-column field="casePreviousDate" header="Previous Date" [style]="{'width':'12%'}">
+                                            <ng-template let-col let-casePreviousDate="rowData" pTemplate="body">
+                                                {{casePreviousDate[col.field]|date }}
+                                            </ng-template>
+                                        </p-column>
+                                        <p-column field="caseName" header="Name" sortable="true"></p-column>
+                                        <p-column field="caseCourtName" header="caseCourtName" [style]="{'width':'25%'}"></p-column>
+                                        <p-column field="caseProceeding" header="caseProceeding" [style]="{'width':'25%'}"></p-column>
+                                        <p-column field="caseNextDate" header="caseNextDate" sortable="true" [style]="{'width':'12%'}">
+                                            <ng-template let-col let-caseNextDate="rowData" pTemplate="body">
+                                                {{caseNextDate[col.field]|date }}
+                                            </ng-template>
+                                        </p-column>
+                                    </p-dataTable>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-pane fade has-padding" id="cases-tomorrow">
+                    <ul class="media-list" *ngIf="cases_tomorrow">
+                        <li class="media">
+                            <div class="media-body">
+                                <div>
+                                    <p-dataTable [value]="cases_tomorrow" [responsive]="true" [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,20]">
+                                        <p-column header="Sr." [style]="{'width':'4%'}">
+                                            <ng-template let-i="rowIndex" pTemplate="body">
+                                                {{i+1}}
+                                            </ng-template>
+                                        </p-column>
+                                        <p-column field="casePreviousDate" header="Previous Date" [style]="{'width':'12%'}">
+                                            <ng-template let-col let-casePreviousDate="rowData" pTemplate="body">
+                                                {{casePreviousDate[col.field]|date }}
+                                            </ng-template>
+                                        </p-column>
+                                        <p-column field="caseName" header="Name" sortable="true"></p-column>
+                                        <p-column field="caseCourtName" header="caseCourtName" [style]="{'width':'25%'}"></p-column>
+                                        <p-column field="caseProceeding" header="caseProceeding" [style]="{'width':'25%'}"></p-column>
+                                        <p-column field="caseNextDate" header="caseNextDate" sortable="true" [style]="{'width':'12%'}">
+                                            <ng-template let-col let-caseNextDate="rowData" pTemplate="body">
+                                                {{caseNextDate[col.field]|date }}
+                                            </ng-template>
+                                        </p-column>
+                                    </p-dataTable>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-pane fade has-padding" id="cases-day-after-tomorrow">
+                    <ul class="media-list" *ngIf="cases_oneday">
+                        <li class="media">
+                            <div class="media-body">
+                                <div>
+                                    <p-dataTable [value]="cases_oneday" [responsive]="true" [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,20]">
+                                        <p-column header="Sr." [style]="{'width':'4%'}">
+                                            <ng-template let-i="rowIndex" pTemplate="body">
+                                                {{i+1}}
+                                            </ng-template>
+                                        </p-column>
+                                        <p-column field="casePreviousDate" header="Previous Date" [style]="{'width':'12%'}">
+                                            <ng-template let-col let-casePreviousDate="rowData" pTemplate="body">
+                                                {{casePreviousDate[col.field]|date }}
+                                            </ng-template>
+                                        </p-column>
+                                        <p-column field="caseName" header="Name" sortable="true"></p-column>
+                                        <p-column field="caseCourtName" header="caseCourtName" [style]="{'width':'25%'}"></p-column>
+                                        <p-column field="caseProceeding" header="caseProceeding" [style]="{'width':'25%'}"></p-column>
+                                        <p-column field="caseNextDate" header="caseNextDate" sortable="true" [style]="{'width':'12%'}">
+                                            <ng-template let-col let-caseNextDate="rowData" pTemplate="body">
+                                                {{caseNextDate[col.field]|date }}
+                                            </ng-template>
+                                        </p-column>
+                                    </p-dataTable>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-pane fade has-padding" id="cases-3day-after-tomorrow">
+                    <ul class="media-list" *ngIf="cases_3day">
+                        <li class="media">
+                            <div class="media-body">
+                                <div>
+                                    <p-dataTable [value]="cases_3day" [responsive]="true" [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,20]">
+                                        <p-column header="Sr." [style]="{'width':'4%'}">
+                                            <ng-template let-i="rowIndex" pTemplate="body">
+                                                {{i+1}}
+                                            </ng-template>
+                                        </p-column>
+                                        <p-column field="casePreviousDate" header="Previous Date" [style]="{'width':'12%'}">
+                                            <ng-template let-col let-casePreviousDate="rowData" pTemplate="body">
+                                                {{casePreviousDate[col.field]|date }}
+                                            </ng-template>
+                                        </p-column>
+                                        <p-column field="caseName" header="Name" sortable="true"></p-column>
+                                        <p-column field="caseCourtName" header="caseCourtName" [style]="{'width':'25%'}"></p-column>
+                                        <p-column field="caseProceeding" header="caseProceeding" [style]="{'width':'25%'}"></p-column>
+                                        <p-column field="caseNextDate" header="caseNextDate" sortable="true" [style]="{'width':'12%'}">
+                                            <ng-template let-col let-caseNextDate="rowData" pTemplate="body">
+                                                {{caseNextDate[col.field]|date }}
+                                            </ng-template>
+                                        </p-column>
+                                    </p-dataTable>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-pane fade has-padding" id="cases-specific-date">
+                    <form class="heading-form" action="#">
+                        <p-calendar [showIcon]="true" yearNavigator="true" monthNavigator="true" yearRange="2017:2030" dateFormat="mm/dd/yy" #filter (onSelect)="getCaseFilter(filter.value, 1,5)"></p-calendar>
+                    </form>
+                    <br />
+                    <ul class="media-list" *ngIf="this.filteredList">
+                        <li class="media">
+                            <div class="media-body">
+                                <div>
+                                    <p-dataTable [value]="filteredList" [responsive]="true" [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,20]">
+                                        <p-column header="Sr." [style]="{'width':'4%'}">
+                                            <ng-template let-i="rowIndex" pTemplate="body">
+                                                {{i+1}}
+                                            </ng-template>
+                                        </p-column>
+                                        <p-column field="casePreviousDate" header="Previous Date" [style]="{'width':'12%'}">
+                                            <ng-template let-col let-casePreviousDate="rowData" pTemplate="body">
+                                                {{casePreviousDate[col.field]|date }}
+                                            </ng-template>
+                                        </p-column>
+                                        <p-column field="caseName" header="Name" sortable="true"></p-column>
+                                        <p-column field="caseCourtName" header="caseCourtName" [style]="{'width':'25%'}"></p-column>
+                                        <p-column field="caseProceeding" header="caseProceeding" [style]="{'width':'25%'}"></p-column>
+                                        <p-column field="caseNextDate" header="caseNextDate" sortable="true" [style]="{'width':'12%'}">
+                                            <ng-template let-col let-caseNextDate="rowData" pTemplate="body">
+                                                {{caseNextDate[col.field]|date }}
+                                            </ng-template>
+                                        </p-column>
+                                    </p-dataTable>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- /tabs content -->
+        </div>
+        <!-- /My Cases -->
+        <!--second 8 col-->
+        <!-- Latest Cases-->
+        <div>
+            <div>
+                <div class="panel panel-flat">
+                    <div class="panel-heading">
+                        <h6 class="panel-title">Latest Cases</h6>
+                    </div>
+                    <div>
+                        <p-dataTable [value]="latestlist" [responsive]="true" [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,20]">
+                            <p-column header="Sr." [style]="{'width':'4%'}">
+                                <ng-template let-i="rowIndex" pTemplate="body">
+                                    {{i+1}}
+                                </ng-template>
+                            </p-column>
+                            <p-column field="casePreviousDate" header="Previous Date" [style]="{'width':'12%'}">
+                                <ng-template let-col let-casePreviousDate="rowData" pTemplate="body">
+                                    {{casePreviousDate[col.field]|date }}
+                                </ng-template>
+                            </p-column>
+                            <p-column field="caseName" header="Name" sortable="true"></p-column>
+                            <p-column field="caseCourtName" header="caseCourtName" [style]="{'width':'25%'}"></p-column>
+                            <p-column field="caseProceeding" header="caseProceeding" [style]="{'width':'25%'}"></p-column>
+                            <p-column field="caseNextDate" header="caseNextDate" sortable="true" [style]="{'width':'12%'}">
+                                <ng-template let-col let-caseNextDate="rowData" pTemplate="body">
+                                    {{caseNextDate[col.field]|date }}
+                                </ng-template>
+                            </p-column>
+                        </p-dataTable>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--end Latest Cases-->
+        <!--end of second 8 col -->
+        <!--Sensitive Cases-->
+        <div>
+            <div>
+                <div class="panel panel-flat">
+                    <div class="panel-heading">
+                        <h6 class="panel-title">Sensitive Cases</h6>
+                    </div>
+                    <div>
+                        <p-dataTable [value]="sensitivelist" [responsive]="true" [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,20]">
+                            <p-column header="Sr." [style]="{'width':'4%'}">
+                                <ng-template let-i="rowIndex" pTemplate="body">
+                                    {{i+1}}
+                                </ng-template>
+                            </p-column>
+                            <p-column field="casePreviousDate" header="Previous Date" [style]="{'width':'12%'}">
+                                <ng-template let-col let-casePreviousDate="rowData" pTemplate="body">
+                                    {{casePreviousDate[col.field]|date }}
+                                </ng-template>
+                            </p-column>
+                            <p-column field="caseName" header="Name" sortable="true"></p-column>
+                            <p-column field="caseCourtName" header="caseCourtName" [style]="{'width':'25%'}"></p-column>
+                            <p-column field="caseProceeding" header="caseProceeding" [style]="{'width':'25%'}"></p-column>
+                            <p-column field="caseNextDate" header="caseNextDate" sortable="true" [style]="{'width':'12%'}">
+                                <ng-template let-col let-caseNextDate="rowData" pTemplate="body">
+                                    {{caseNextDate[col.field]|date }}
+                                </ng-template>
+                            </p-column>
+                        </p-dataTable>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--third 8 col-->
+        <!--end Sensitive Cases-->
+    </div>
+    <!--end top 8 col-->
+    <!-- start of 4 col, left side -->
+    <!--Clients with panding amount-->
+    <div class="col-lg-4">
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h6 class="panel-title">Clients with panding amount</h6>
+                <div class="heading-elements">
+                    <span class="label bg-success heading-text">{{privateClients?.length}} active</span>                   
+                </div>
+            </div>
+            <!--needs replacement with actual html in both tables of corporate and private clients-->
+            <div class="table-responsive panel-flat panel-body">
+                <table class="table table-bordered table-striped" *ngIf="privateClients">
+                    <thead>
+                        <tr>                     
+                            <th>Name</th>
+                            <th class="text-center" style="width: 20px;"><i class="icon-arrow-down12"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let client of this.privateClients">
+                            <td>                              
+                                <div class="media-body">
+                                    <span class="display-inline-block text-default text-semibold letter-icon-title">{{client.clientName}}</span>
+                                    <div class="text-muted text-size-small">
+                                        <span class="status-mark border-blue position-left"></span>{{client.clientDescriptions}}
+                                    </div>
+                                </div>
+                            </td>
+                            <td>                          
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!--second 4 col -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h6 class="panel-title">Corporate Clients</h6>
+                <div class="heading-elements">
+                    <span class="label bg-success heading-text">{{corporateClients?.length}} active</span>                   
+                </div>
+            </div>
+            <div class="panel-body">
+                <table class="table table-bordered table-striped" *ngIf="this.corporateClients">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th class="text-center" style="width: 20px;"><i class="icon-arrow-down12"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let client of this.corporateClients">
+                            <td>                              
+                                <div class="media-body">
+                                    <span class="display-inline-block text-default text-semibold letter-icon-title">{{client.clientName}}</span>
+                                    <div class="text-muted text-size-small"><span class="status-mark border-blue position-left"> </span>{{client.clientDescriptions}} </div>
+                                </div>
+                            </td>
+                            <td class="text-center">                              
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!--end second 4 col -->
+        <!--third 4 col -->
+        <div class="panel panel-flat">
+            <div class="panel-heading">
+                <h6 class="panel-title">Private Clients</h6>
+                <div class="heading-elements">
+                    <span class="label bg-success heading-text">{{privateClients?.length}} active</span>                 
+                </div>
+            </div>
+            <!--needs replacement with actual html in both tables of corporate and private clients-->
+            <div class="table-responsive panel-flat panel-body">
+                <table class="table table-bordered table-striped" *ngIf="privateClients">
+                    <thead>
+                        <tr>      
+                            <th>Name</th>
+                            <th class="text-center" style="width: 20px;"><i class="icon-arrow-down12"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let client of this.privateClients">
+                            <td>                   
+                                <div class="media-body">
+                                    <span href="#" class="display-inline-block text-default text-semibold letter-icon-title">{{client.clientName}}</span>
+                                    <div class="text-muted text-size-small">
+                                        <span class="status-mark border-blue position-left"></span>{{client.clientDescriptions}}
+                                    </div>
+                                </div>
+                            </td>
+                            <td>                              
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!--end third 4 col -->
+    </div>
+    <!--end top 4 col-->
+
+</div>
+<!--end top row -->

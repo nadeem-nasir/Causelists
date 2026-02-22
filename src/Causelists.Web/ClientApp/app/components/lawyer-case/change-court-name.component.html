@@ -1,0 +1,111 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div>
+    <div class="col-md-12">
+        <!-- Advanced legend -->
+        <form class="form-horizontal" novalidate (ngSubmit)="save()" [formGroup]="changeCourtNameForm">
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h5 class="panel-title">Change or transfer court</h5>
+                </div>
+                <div class="panel-body">
+                    <fieldset>
+                        <legend class="text-semibold">
+                            <i class="icon-file-text2 position-left"></i>
+                            Select current court
+                            <a class="control-arrow" data-toggle="collapse" data-target="#demo1">
+                                <i class="icon-circle-down2"></i>
+                            </a>
+                        </legend>
+                        <div class="collapse in" id="demo1">
+                            <div class="form-group">
+                                <label>Case Court Name:</label>
+                                <p-autoComplete [style]="{'width':'100%'}" forceSelection="true" [inputStyle]="{'width':'100%'}" class="p-autocomplete" formControlName="currentSelectedCourt" [suggestions]="courts" (completeMethod)="searchCourts($event)"
+                                                (onSelect)="getCaseByCourtId($event)" field="courtName"></p-autoComplete>
+                                <span class="help-block" *ngIf="(changeCourtNameForm.get('currentSelectedCourt').touched || changeCourtNameForm.get('currentSelectedCourt').dirty) && changeCourtNameForm.get('currentSelectedCourt').errors">
+                                    <span *ngIf="changeCourtNameForm.get('currentSelectedCourt').errors.required" class="text-danger">
+                                        Please enter case court name.
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend class="text-semibold">
+                            <i class="icon-file-text2 position-left"></i>
+                            Select New court
+                            <a class="control-arrow" data-toggle="collapse" data-target="#demo2">
+                                <i class="icon-circle-down2"></i>
+                            </a>
+                        </legend>
+                        <div class="collapse in" id="demo2">
+                            <div class="form-group">
+                                <label>New court name:</label>
+                                <p-autoComplete [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}" class="p-autocomplete" formControlName="newSelectedCourt" [suggestions]="courts" (completeMethod)="searchCourts($event)" field="courtName"></p-autoComplete>
+                                <span class="help-block" *ngIf="(changeCourtNameForm.get('newSelectedCourt').touched || changeCourtNameForm.get('newSelectedCourt').dirty) && changeCourtNameForm.get('newSelectedCourt').errors">
+                                    <span *ngIf="changeCourtNameForm.get('newSelectedCourt').errors.required" class="text-danger">
+                                        Please enter new court name.
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend class="text-semibold">
+                            <i class="icon-file-text2 position-left"></i>
+                            Select cases
+                            <a class="control-arrow" data-toggle="collapse" data-target="#demo3">
+                                <i class="icon-circle-down2"></i>
+                            </a>
+                        </legend>
+                        <div class="collapse in" id="demo3" *ngIf="caseList?.length>0">
+                            <p-dataTable #dt [value]="caseList" [editable]="true" [rows]="5" [paginator]="true" [(selection)]="selectedCaseList" dataKey="caseId" >
+                                <p-header [style]="{'width': '100%'}">
+                                    <div class="ui-helper-clearfix">
+                                        <span *ngIf="caseList?.length>0">Cases for {{caseList[0]?.caseCourtName}}</span>
+                                    </div>
+                                </p-header>
+                                <p-column [style]="{'width':'4%'}" selectionMode="multiple" ></p-column>
+                                <p-column field="srNo" header="srNo" [style]="{'width':'4%', 'height': '50px'}">
+                                    <ng-template let-i="rowIndex" pTemplate="body">
+                                        {{i+1}}
+                                    </ng-template>
+                                </p-column>
+                                <p-column field="casePreviousDate" header="casePreviousDate" [style]="{'width':'8%'}">
+                                    <ng-template let-col let-car="rowData" pTemplate="body">
+                                        {{car[col.field]|date }}
+                                    </ng-template>
+                                </p-column>
+                                <p-column field="caseName" header="caseName" [style]="{'width':'25%'}" ></p-column>
+                                <p-column field="caseCourtName" header="caseCourtName" [style]="{'width':'25%'}"></p-column>
+                                <p-column field="caseProceeding" [editable]="true" header="caseProceeding" [style]="{'width':'25%'}"></p-column>
+                                <p-column field="caseNextDate" header="Next Date" [style]=" {'overflow':'visible','width':'9%' }">
+                                    <ng-template let-col let-car="rowData" pTemplate="body">
+                                        {{car[col.field]|date }}
+                                    </ng-template>
+                                </p-column>                               
+                            </p-dataTable>
+                        </div>
+                    </fieldset>
+                    <br />
+                    <!--<div class="text-right">
+                        <button type="submit" [disabled]="!changeCourtNameForm.valid" class="btn btn-primary">Submit form <i class="icon-arrow-right14 position-right"></i></button>
+                    </div>-->
+                    <div class="row">
+                        <div class="col-md-6 text-left">
+                            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btn btn-primary" [disabled]="!changeCourtNameForm.valid">Submit form <i class="icon-arrow-right14 position-right"></i></button>
+                        </div>
+                    </div>   
+                </div>
+            </div>
+        </form>
+        <!-- /a legend -->
+    </div>
+</div>
+

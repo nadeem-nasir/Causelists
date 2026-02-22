@@ -1,0 +1,43 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div>
+    <!-- Basic datatable -->
+    <div class="panel panel-flat">
+        <div class="panel-heading">
+            <h5 class="panel-title"> ToDo List</h5>
+        </div>
+        <p-dataTable [value]="toDoList" [responsive]="true" [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30, 50, 100]">
+            <p-header [style]="{'width': '100%'}">
+                <div class="ui-helper-clearfix">
+                    ToDo List
+                </div>
+            </p-header>
+            <p-column field="toDoListName" header="Name" sortable="true"></p-column>
+            <p-column field="toDoListDescriptions" header="Descriptions" sortable="true"></p-column>
+            <p-column field="toDoListReminderDateTime" header="ReminderDate" sortable="true">
+                <ng-template let-col let-reminderDate="rowData" pTemplate="body">
+                    {{reminderDate[col.field]|date }}
+                </ng-template>
+            </p-column>
+            <p-column header="Action">
+                <ng-template pTemplate let-todo="rowData" type="body">
+                    <a [routerLink]="['/todo-edit']" [queryParams]="{Id: todo.toDoListId}" class="btn btn-success" role="button">Update</a>&nbsp;&nbsp;
+                    <a (click)="ngOnDelete(todo.toDoListId)" label="Delete" class="btn btn-danger">Delete</a>
+                </ng-template>
+            </p-column>
+        </p-dataTable>
+        <div *ngIf='errorMessage' class='alert alert-danger'>
+            Error: {{ errorMessage }}
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 text-left">
+            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+        </div>
+    </div>
+    <!-- /basic datatable -->
+</div>
+

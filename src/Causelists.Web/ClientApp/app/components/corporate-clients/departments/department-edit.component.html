@@ -1,0 +1,81 @@
+<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs"></p-messages>
+    </div>
+</div>
+<div class="row">
+    <!-- Basic layout-->
+    <form novalidate (ngSubmit)="save()" *ngIf="department" [formGroup]="departmentForm">
+        <div class="col-md-6">
+            <div class="panel panel-flat">
+                <div class="panel-heading">
+                    <h5 class="panel-title">Add New Department</h5>
+                </div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label>Name:</label>
+                        <input type="text" class="form-control" formControlName="corporateDepartmentName" placeholder="enter department name">
+                        <span class="help-block" *ngIf="(departmentForm.get('corporateDepartmentName').touched || departmentForm.get('corporateDepartmentName').dirty) && departmentForm.get('corporateDepartmentName').errors">
+                            <span *ngIf="departmentForm.get('corporateDepartmentName').errors.required" class="text-danger">
+                                Please enter department name.
+                            </span>
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <textarea cols="5" rows="5" class="form-control" formControlName="corporateDepartmentDescription" placeholder="enter department description"> </textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Person Name:</label>
+                        <input type="text" class="form-control" formControlName="corporateDepartmentContactPerson" placeholder="Enter department contact person name">
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-md-6 text-left">
+                            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btn btn-primary" [disabled]="!departmentForm.valid">Submit form <i class="icon-arrow-right14 position-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- department contacts -->
+        <div class="col-md-6">
+            <div formArrayName="corporateDepartmentContact" *ngFor="let department of departmentForm.controls.corporateDepartmentContact.controls; let i=index">
+                <div class="panel panel-flat" [formGroupName]="i">
+                    <div class="panel-heading">
+                        <h5 class="panel-title">deparment contact {{i + 1}}</h5>
+                        <div class="heading-elements">
+                            <ul class="icons-list">
+                                <li><a data-action="close" (click)="removeDepartmentContact(i)"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Department Email:</label>
+                            <input type="text" class="form-control" formControlName="corporateDepartmentEmail" placeholder="enter department email">
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Department Phone:</label>
+                            <input type="text" class="form-control" formControlName="corporateDepartmentPhone" placeholder="enter department phone">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="margin-20">
+                <a (click)="addDepartmentContact()" style="cursor: default">
+                    <strong>Add Contact info + </strong>
+                </a>
+            </div>
+        </div>
+
+    </form>
+    <!-- /basic layout -->
+</div>
+
+

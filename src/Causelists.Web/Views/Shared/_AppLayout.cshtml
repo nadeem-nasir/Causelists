@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-126623696-2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-126623696-2');
+    </script>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>  - Causelist</title>
+    <base href="~/" />
+    <!-- Global stylesheets -->
+    <link rel="shortcut icon" href="~/Startuply/assets/img/favicon.ico">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css" />
+    <link href="~/limitless/default/assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css" />
+    <link href="~/limitless/default/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/limitless/default/assets/css/core.css" rel="stylesheet" type="text/css" />
+    <link href="~/limitless/default/assets/css/components.css" rel="stylesheet" type="text/css" />
+    <link href="~/limitless/default/assets/css/colors.css" rel="stylesheet" type="text/css" />
+    <!-- Dependencies for www.primefaces.org -->
+    @*<link rel="stylesheet" type="text/css" href="~/Startuply/assets/css/lib/font-awesome.min.css" />*@
+    <link rel="stylesheet" type="text/css" href="~/Content/font-awesome/css/font-awesome.css" />
+    <link rel="stylesheet" type="text/css" href="~/Content/primeng/ludvig/theme.css" />
+    <link rel="stylesheet" type="text/css" href="~/Content/primeng/primeng.min.css" />
+    <!-- end primeng-->
+    <!-- include the style -->
+    <link rel="stylesheet" href="/alertifyjs/css/alertify.min.css" />
+    <!-- include a theme -->
+    <link rel="stylesheet" href="/alertifyjs/css/themes/default.min.css" />
+    <link href="/Content/Style.css" rel="stylesheet" />
+    <script type="text/javascript" src="~/limitless/default/assets/js/core/libraries/jquery.min.js"></script>
+    <!-- /global stylesheets -->
+    <!-- Core JS files -->
+    <script type="text/javascript" src="/limitless/default/assets/js/plugins/loaders/pace.min.js"></script>
+    @*<script type="text/javascript" src="/limitless/default/assets/js/core/libraries/jquery.min.js"></script>*@
+    <script type="text/javascript" src="/limitless/default/assets/js/plugins/loaders/blockui.min.js"></script>
+    @*<script type="text/javascript" src="/limitless/default/assets/js/plugins/ui/moment/moment.min.js"></script>*@
+    <!-- Theme JS files -->
+    @*<script type="text/javascript" src="/limitless/default/assets/js/plugins/forms/selects/select2.min.js"></script>
+        <script type="text/javascript" src="/limitless/default/assets/js/plugins/forms/styling/uniform.min.js"></script>*@
+    <script src="/alertifyjs/alertify.min.js"></script>
+    <script type="text/javascript">
+        var limitlessJq = jQuery.noConflict(true);
+    </script>
+    <script type="text/javascript" src="/limitless/default/assets/js/core/app1.js"></script>
+    @*<script type="text/javascript" src="/limitless/default/assets/js/pages/form_layouts.js"></script>*@
+</head>
+<body>
+    @RenderBody()
+    <div id="scripts">
+        @RenderSection("scripts", required: false)
+        <script type="text/javascript" src="~/limitless/default/assets/js/core/libraries/bootstrap.min.js"></script>     
+    </div>
+</body>
+</html>
+

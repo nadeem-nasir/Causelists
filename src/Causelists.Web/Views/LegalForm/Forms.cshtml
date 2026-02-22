@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Causelists.Common.DTO.legalFormShort>
+@{
+    ViewData["Title"] = "Forms";
+    Layout = "~/Views/Shared/_LandingLayout.cshtml";
+}
+<cache>
+    <!-- Preloader -->
+    <div class="preloader-mask">
+        <div class="preloader"><div class="spin base_clr_brd"><div class="clip left"><div class="circle"></div></div><div class="gap"><div class="circle"></div></div><div class="clip right"><div class="circle"></div></div></div></div>
+    </div>
+    <!-- Header -->
+    <header>
+        <nav class="navigation navigation-header relative-header background-header">
+            <div class="container">
+                <div class="navigation-brand">
+                    <div class="brand-logo">
+                        <a href="@Url.Action("About", "Home")" class="logo"></a><a href="@Url.Action("About", "Home")" class="logo logo-alt"></a>
+                    </div>
+                </div>
+                <button class="navigation-toggle">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <h2 class="align-center">You can download Legal forms </h2>
+        <div class="product-list row list-view">
+            @foreach (var file in Model)
+            {
+                <div class="product col-md-12">
+                    <div class="product-inner">
+                        <div class="product-image-wrapper">
+                            <span class="fa fa-files-o fa-5x" aria-hidden="true"></span>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-price"></span>
+                            <h3 class="product-title"><span>@file.LegalFormsName</span></h3>
+                            <div class="product-description">
+                                <p>@file.LegalFormsDescription</p>
+                            </div>
+                            <div class="product-controls">
+                                @Html.ActionLink("Downlaod", "DownLoadFile", new { @class = "btn btn-sm btn-solid product-buy", legalFormId = file.LegalFormId })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</cache> 

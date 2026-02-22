@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AppLayout.cshtml";
+}
+<app asp-ng2-prerender-module="ClientApp/dist/main-server">
+    <div id="pre-bootstrap">
+        <div class="messaging">
+            <h1>
+               Loading...
+            </h1>
+            <div class="cs-loader">
+                <div class="cs-loader-inner">
+                    <label>&#9679</label>
+                    <label>&#9679</label>
+                    <label>&#9679</label>
+                    <label>&#9679</label>
+                    <label>&#9679</label>
+                    <label>&#9679</label>
+                </div>
+            </div>
+            <p>
+               SYSTEM - <span class="appName" style="font-style:italic">Causelist </span><span class="appName"> App </span> &copy; <a href="https://www.causelist.info/">Causelist</a>
+            </p>
+        </div>
+    </div> 
+    </app>
+<script src="~/dist/vendor.js" asp-append-version="true"></script>
+@section scripts
+{
+    <script src="~/dist/main-client.js" asp-append-version="true"></script>
+}
+
+
+
+@*
+    Prerendering failed because of error: ReferenceError: Event is not defined
+    https://stackoverflow.com/questions/43442770/prerendering-failed-because-of-error-referenceerror-event-is-not-defined-with
+    <app asp-prerender-module="ClientApp/dist/main-server">Loading...</app>
+    to
+    <app>Loading...</app>
+*@

@@ -1,0 +1,32 @@
+﻿<div>
+    <!-- Basic datatable -->
+    <div class="panel panel-flat">
+        <div class="panel-heading">
+            <h5 class="panel-title"> Cities</h5>
+        </div>
+        <p-dataTable [value]="city" [responsive]="true" [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30,50]">
+            <p-header [style]="{'width': '100%'}">
+                <div class="ui-helper-clearfix">                   
+                   Cities
+                </div>
+            </p-header>
+            <p-column field="cityName" header="Name" sortable="true"></p-column>
+            <p-column header="Action">
+                <ng-template pTemplate let-ct="rowData" type="body">
+                    <!--<a [routerLink]="['/city-edit']" [queryParams]="{Id: ct.cityId}" class="btn btn-success" role="button">Update</a>-->
+                    <!--<button pButton type="button" (click)="ngOnDelete(ct.cityId)" label="Delete" class="ui-button-danger"></button>-->
+                </ng-template>
+            </p-column>
+        </p-dataTable>
+        <div *ngIf='errorMessage' class='alert alert-danger'>
+            Error: {{ errorMessage }}
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 text-left">
+            <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+        </div>
+    </div>
+    <!-- /basic datatable -->
+</div>
+

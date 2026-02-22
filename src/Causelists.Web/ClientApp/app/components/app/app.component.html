@@ -1,0 +1,365 @@
+<!-- if current user CurrentUserLawyersOrClerk -->
+<div *ngIf="isCurrentUserLawyersOrClerk">
+    <shared-header></shared-header>
+    <div class="page-container">
+        <!-- Page content -->
+        <div class="page-content">
+            <!-- Main sidebar -->
+            <div class="sidebar sidebar-main">
+                <div class="sidebar-content">
+                    <!-- User menu -->
+                    <div class="sidebar-user">
+                        <div class="category-content">
+                            <div class="media">
+                                <!--<a href="#" class="media-left"><img src="/limitless/default/assets/images/placeholder.jpg" class="img-circle img-sm" alt=""></a>-->
+                                <div class="media-body">
+                                    <span class="media-heading text-semibold">{{currentUserFullName}}</span>
+                                    <!--<div class="text-size-mini text-muted">
+                                        <i class="icon-pin text-size-small"></i> &nbsp;Santa Ana, CA
+                                    </div>-->
+                                </div>
+                                <!--<div class="media-right media-middle">
+                                    <ul class="icons-list">
+                                        <li>
+                                            <a href="#"><i class="icon-cog3"></i></a>
+                                        </li>
+                                    </ul>
+                                </div>-->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /user menu -->
+                    <!-- Main navigation -->
+                    <div>
+                        <div class="sidebar-category sidebar-category-visible">
+                            <div class="category-content no-padding">
+                                <ul class="navigation navigation-main navigation-accordion">
+                                    <!-- Main -->
+                                    <!--<li class="navigation-header"><span>Main</span> <i class="icon-menu" title="Main pages"></i></li>-->
+                                    <li [routerLinkActive]="['link-active']" class="active"><a [routerLink]="['/dashboard']"><i class="icon-home4"></i> <span>Dashboard</span></a></li>
+                                    <li>
+                                        <a href="javascript:void(0)" class="text-info"><i class="icon-stack2 "></i> <span>Cases </span></a>
+                                        <ul>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/dailycauselists']" [queryParams]="{Id: 1}"><span class='glyphicon glyphicon-th-list'></span> Daily Cause Lists      </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/dailycauselists']" [queryParams]="{Id: 2}"><span class='glyphicon glyphicon-th-list'></span> Pending Next Date     </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/lawyer-case-list']"><span class='glyphicon glyphicon-th-list'></span> Case List      </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/case-create']"><span class='glyphicon glyphicon-th-list'></span> Create New Case    </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/change-court-name']"><span class='glyphicon glyphicon-th-list'></span> Change Court    </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/update-case-payment']"><span class='glyphicon glyphicon-th-list'></span>Update Case Payment    </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/case-upload']"><span class='glyphicon glyphicon-th-list'></span> Uploads Cases    </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" class="text-info"><i class="icon-copy"></i> <span>Clerks  </span></a>
+                                        <ul>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/clerck-create']"><span class='glyphicon glyphicon-th-list'></span> Add New Clerk     </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/clercks-list']"><span class='glyphicon glyphicon-th-list'></span> Clerks List     </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" class="text-info"><i class="icon-copy"></i> <span>Clients  </span></a>
+                                        <ul>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/client-create']"><span class='glyphicon glyphicon-th-list'></span> Add New Client     </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/clients-list']"><span class='glyphicon glyphicon-th-list'></span> Clients  List   </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <!--<li>
+                                        <a href="#"><i class="icon-copy"></i> <span>Corporates clients</span></a>
+                                        <ul>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a routerLink="/clients-home"><span class='glyphicon glyphicon-th-list'></span> clients-home     </a>
+                                            </li>
+                                        </ul>
+                                    </li>-->
+                                    <li>
+                                        <a href="javascript:void(0)" class="text-info"><i class="icon-copy"></i> <span>Courts </span></a>
+                                        <ul>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/court-create']"><span class='glyphicon glyphicon-th-list'></span> Add New Court     </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/courts']"><span class='glyphicon glyphicon-th-list'></span> Courts List      </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" class="text-info"><i class="icon-copy"></i> <span>Cities  </span></a>
+                                        <ul>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/city-create']"><span class='glyphicon glyphicon-th-list'></span> Add New City     </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/city-list']"><span class='glyphicon glyphicon-th-list'></span> Cities List     </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" class="text-info"><i class="icon-copy"></i> <span>TO DO List</span></a>
+                                        <ul>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/todo-create']"><span class='glyphicon glyphicon-th-list'></span> Create New To Do     </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/todo-list']"><span class='glyphicon glyphicon-th-list'></span> To Do List     </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" class="text-info"><i class="icon-copy"></i> <span>Organization</span></a>
+                                        <ul>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/organization-create']"><span class='glyphicon glyphicon-th-list'></span> Create Organization </a>
+                                            </li>
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/organization-list']"><span class='glyphicon glyphicon-th-list'></span> Organization List     </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <!-- /main -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /main navigation -->
+                </div>
+            </div>
+            <!-- /main sidebar -->
+            <!-- Main content -->
+            <div class="content-wrapper">
+                <!-- Page header -->
+                <div class="page-header page-header-default">
+                    <div class="page-header-content">
+                        <div class="page-title">
+                            <div class="col-lg-6">
+                                <h4><i class="icon-arrow-left52 position-left"></i> <span class="text-semibold">Home</span> - Dashboard</h4>
+                            </div>
+                            <div class="col-lg-6" *ngIf="isDisplayPurchaseMessage">
+                                <h4 class="label label-danger">Your account will expire soon</h4>
+                                <a [routerLink]="['/update-user-purchase']" class="label label-info">please click here if you want to extend the validity</a>
+                                <br />
+                            </div>
+                        </div>
+                        <!--<div>
+                            <label class="label label-info">Your account will expire soon</label>
+                            <a [routerLink]="['/update-user-purchase']" class="btn btn-info">please click here if you want to extend the validity</a>
+                            <br />
+                        </div>-->
+                        <!--<div class="heading-elements">
+                            <div class="heading-btn-group">
+                                <a href="#" class="btn btn-link btn-float has-text"><i class="icon-bars-alt text-primary"></i><span>Statistics</span></a>
+                                <a href="#" class="btn btn-link btn-float has-text"><i class="icon-calculator text-primary"></i> <span>Invoices</span></a>
+                                <a href="#" class="btn btn-link btn-float has-text"><i class="icon-calendar5 text-primary"></i> <span>Schedule</span></a>
+                            </div>
+                        </div>-->
+                    </div>
+                    <div class="breadcrumb-line">
+                        <ul class="breadcrumb">
+                            <li><a href="javascript:void(0)"><i class="icon-home2 position-left"></i> Home</a></li>
+                            <li class="active">Dashboard</li>
+                        </ul>
+                        <ul class="breadcrumb-elements">
+                            <!--<li><a href="#"><i class="icon-comment-discussion position-left"></i> Support</a></li>-->
+                            <!--<li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                    <i class="icon-gear position-left"></i>
+                                    Menu
+                                    <span class="caret"></span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-right">
+                                    <li><a href="#"><i class="icon-user-lock"></i> Account security</a></li>
+                                    <li><a href="#"><i class="icon-statistics"></i> Analytics</a></li>
+                                    <li><a href="#"><i class="icon-accessibility"></i> Accessibility</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="#"><i class="icon-gear"></i> All settings</a></li>
+                                </ul>
+                            </li>-->
+                        </ul>
+                    </div>
+                </div>
+                <!-- /page header -->
+                <!-- Content area -->
+                <div class="content">
+                    <div class="row">
+                        <router-outlet></router-outlet>
+                    </div>
+                    <!-- /dashboard content -->
+                    <!-- Footer -->
+                    <div class="footer text-muted">
+                        &copy; 2017. <!--<a href="#">Limitless Web App Kit</a> by <a href="http://themeforest.net/user/Kopyov" target="_blank">Eugene Kopyov</a>-->
+                    </div>
+                    <!-- /footer -->
+                </div>
+                <!-- /content area -->
+            </div>
+            <!-- /main content -->
+        </div>
+        <!-- /page content -->
+    </div>
+    <!-- /page container -->
+</div>
+<!--end if CurrentUserLawyersOrClerk-->
+<!--if isCurrentUserCorporateClient-->
+
+<div *ngIf="isCurrentUserCorporateClient">
+    <corporate-clients-shared-header></corporate-clients-shared-header>
+    <div class="page-container">
+        <!-- Page content -->
+        <div class="page-content">
+            <!-- Main sidebar -->
+            <div class="sidebar sidebar-main">
+                <div class="sidebar-content">
+                    <!-- User menu -->
+                    <div class="sidebar-user">
+                        <div class="category-content">
+                            <div class="media">
+                                <a href="javascript:void(0)" class="media-left"><img src="/limitless/default/assets/images/placeholder.jpg" class="img-circle img-sm" alt=""></a>
+                                <div class="media-body">
+                                    <span class="media-heading text-semibold">{{currentUserFullName}}</span>
+                                    <!--<div class="text-size-mini text-muted">
+                                        <i class="icon-pin text-size-small"></i> &nbsp;Santa Ana, CA
+                                    </div>-->
+                                </div>
+                                <div class="media-right media-middle">
+                                    <ul class="icons-list">
+                                        <li>
+                                            <!--<a href="#"><i class="icon-cog3"></i></a>-->
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /user menu -->
+                    <!-- Main navigation -->
+                    <!--<div>
+                        <div class="sidebar-category sidebar-category-visible">
+                            <div class="category-content no-padding">
+
+                            </div>
+                        </div>
+                    </div>-->
+                    <div>
+                        <div class="sidebar-category sidebar-category-visible">
+                            <div class="category-content no-padding">
+                                <ul class="navigation navigation-main navigation-accordion">
+
+                                    <li [routerLinkActive]="['link-active']" class="active"><a [routerLink]="['/dashboard']"><i class="icon-home4"></i> <span>Corporate Client Dashboard</span></a></li>
+                                    <li>
+                                        <a href="javascript:void(0)" class="text-info"><i class="icon-stack2 "></i> <span>Departments </span></a>
+                                        <ul>
+
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/department-create']"><span class='glyphicon glyphicon-th-list'></span> Add New Department    </a>
+                                            </li>
+                                            <!--<li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/department-edit']"><span class='glyphicon glyphicon-th-list'></span> Edit Department    </a>
+                                            </li>-->
+                                            <li [routerLinkActive]="['link-active']">
+                                                <a [routerLink]="['/case-list']"><span class='glyphicon glyphicon-th-list'></span> Search Cases    </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /main navigation -->
+                </div>
+            </div>
+            <!-- /main sidebar -->
+            <!-- Main content -->
+            <div class="content-wrapper">
+                <!-- Page header -->
+                <div class="page-header page-header-default">
+                    <div class="page-header-content">
+                        <div class="page-title">
+                            <div class="col-lg-6">
+                                <h4><i class="icon-arrow-left52 position-left"></i> <span class="text-semibold">Home</span> - Dashboard</h4>
+                            </div>
+                            <div class="col-lg-6" *ngIf="isDisplayPurchaseMessage">
+                                <h4 class="label label-danger">Your account will expire soon</h4>
+                                <a [routerLink]="['/update-user-purchase']" class="label label-info">please click here if you want to extend the validity</a>
+                                <br />
+                            </div>
+                        </div>
+                        <!--<div class="page-title">
+                            <h4><i class="icon-arrow-left52 position-left"></i> <span class="text-semibold">Home</span> - Dashboard</h4>
+                        </div>-->
+                        <!--<div class="heading-elements">
+                            <div class="heading-btn-group">
+                                <a href="#" class="btn btn-link btn-float has-text"><i class="icon-bars-alt text-primary"></i><span>Statistics</span></a>
+                                <a href="#" class="btn btn-link btn-float has-text"><i class="icon-calculator text-primary"></i> <span>Invoices</span></a>
+                                <a href="#" class="btn btn-link btn-float has-text"><i class="icon-calendar5 text-primary"></i> <span>Schedule</span></a>
+                            </div>
+                        </div>-->
+                    </div>
+                    <div class="breadcrumb-line">
+                        <ul class="breadcrumb">
+                            <li><a href="javascript:void(0)"><i class="icon-home2 position-left"></i> Home</a></li>
+                            <li class="active">Dashboard</li>
+                        </ul>
+                        <!--<ul class="breadcrumb-elements">
+                            <li><a href="#"><i class="icon-comment-discussion position-left"></i> Support</a></li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                    <i class="icon-gear position-left"></i>
+                                    Settings
+                                    <span class="caret"></span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-right">
+                                    <li><a href="#"><i class="icon-user-lock"></i> Account security</a></li>
+                                    <li><a href="#"><i class="icon-statistics"></i> Analytics</a></li>
+                                    <li><a href="#"><i class="icon-accessibility"></i> Accessibility</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="#"><i class="icon-gear"></i> All settings</a></li>
+                                </ul>
+                            </li>
+                        </ul>-->
+                    </div>
+                </div>
+                <!-- /page header -->
+                <!-- Content area -->
+                <div class="content">
+                    <div class="row">
+                        <router-outlet></router-outlet>
+                    </div>
+                    <!-- /dashboard content -->
+                    <!-- Footer -->
+                    <div class="footer text-muted">
+                        &copy; 2015.
+                    </div>
+                    <!-- /footer -->
+                </div>
+                <!-- /content area -->
+            </div>
+            <!-- /main content -->
+        </div>
+        <!-- /page content -->
+    </div>
+    <!-- /page container -->
+</div>
+<!--end if isCurrentUserCorporateClient-->

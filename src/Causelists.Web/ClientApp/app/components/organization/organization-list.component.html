@@ -1,0 +1,37 @@
+﻿<div class="row">
+    <div class="col-md-6">
+        <p-messages [(value)]="msgs" [closable]="true"></p-messages>
+    </div>
+</div>
+<div>
+    <!-- Basic datatable -->
+    <div class="panel panel-flat">
+        <div class="panel-heading">
+            <h5 class="panel-title"> Organization </h5>
+        </div>
+    </div>
+    <p-dataTable [value]="organization" [responsive]="true" [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30,50]">
+        <p-header [style]="{'width': '100%'}">
+            <div class="ui-helper-clearfix">
+                Organization
+            </div>
+        </p-header>
+        <p-column field="organizationName" header="organization Name" sortable="true"></p-column>
+        <p-column header="Action">
+            <ng-template pTemplate let-ct="rowData" type="body">              
+                <button pButton type="button" (click)="joinOrganization(ct)" label="Join" class="ui-button-info"></button>
+            </ng-template>
+        </p-column>
+    </p-dataTable>
+    <div *ngIf='errorMessage' class='alert alert-danger'>
+        Error: {{ errorMessage }}
+    </div>
+</div>
+<br />
+<div class="row">
+    <div class="col-md-6 text-left">
+        <button type="button" class="btn btn-info" (click)="goBack()"><i class="fa fa-arrow-left" aria-hidden="true"></i>    Go back</button>
+    </div>
+</div>
+<!-- /basic datatable -->
+
